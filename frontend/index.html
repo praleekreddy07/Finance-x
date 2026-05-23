@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceX | Advanced Market Analysis</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <h2>Finance<span>X</span></h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active"><i class="icon">📊</i> Dashboard</a>
+                <a href="#"><i class="icon">📈</i> Predictions</a>
+                <a href="#"><i class="icon">💼</i> Portfolio</a>
+                <a href="#"><i class="icon">⚙️</i> Settings</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar"></div>
+                <span>Pro Trader</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-bar glass-panel">
+                    <input type="text" id="tickerInput" placeholder="Enter Ticker (e.g. AAPL, MSFT, TSLA)" value="AAPL">
+                    <button id="analyzeBtn" class="btn-primary">Analyze</button>
+                </div>
+            </header>
+
+            <section class="kpi-section">
+                <div class="kpi-card glass-panel">
+                    <h3>Current Price</h3>
+                    <h2 id="currentPrice">Loading...</h2>
+                    <p class="trend positive" id="priceTrend">+0.00%</p>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <h3>Start Price (1Y)</h3>
+                    <h2 id="startPrice">Loading...</h2>
+                    <p class="desc">1 Year Ago</p>
+                </div>
+                <div class="kpi-card glass-panel">
+                    <h3>Overall Trend</h3>
+                    <h2 id="overallTrend" class="gradient-text">Loading...</h2>
+                    <p class="desc">Algorithmic Assessment</p>
+                </div>
+                <div class="kpi-card glass-panel prediction-card" id="predictCard">
+                    <h3>30-Day AI Forecast</h3>
+                    <button id="predictBtn" class="btn-secondary">Run Prediction Model</button>
+                    <div id="predictionResult" style="display: none; margin-top: 10px;">
+                        <span class="gradient-text" style="font-size: 1.2rem; font-weight: bold;">Processing...</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="charts-section">
+                <div class="chart-container glass-panel main-chart">
+                    <div class="chart-header">
+                        <h3>Price & Moving Averages</h3>
+                        <div class="time-filters">
+                            <span class="active">1Y</span>
+                        </div>
+                    </div>
+                    <canvas id="mainChart"></canvas>
+                </div>
+                
+                <div class="chart-container glass-panel prediction-chart-container" style="display: none;" id="predictionChartPanel">
+                    <div class="chart-header">
+                        <h3>Linear Regression Forecast (Next 30 Days)</h3>
+                    </div>
+                    <canvas id="predictionChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
